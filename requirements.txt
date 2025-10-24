@@ -7,3 +7,5 @@ pypdfium2==4.26.0
 img2pdf==0.5.1
 waitress==2.1.2
 python-magic-bin==0.4.14
+pystray==0.19.5
+pyinstaller==6.3.0

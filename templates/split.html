@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}拆分PDF - 在线PDF工具箱{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="tool-header">
+        <h1>✂️ 拆分PDF</h1>
+        <p>将PDF文件拆分成多个文件</p>
+        <a href="/" class="btn btn-secondary">← 返回首页</a>
+    </div>
+
+    <div class="tool-container">
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📤</div>
+            <p>拖放PDF文件到这里或点击选择文件</p>
+            <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+            <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">选择PDF文件</button>
+        </div>
+
+        <div class="file-list" id="fileList" style="display: none;">
+            <h3>已选择的文件：</h3>
+            <ul id="files"></ul>
+            <div class="form-group">
+                <label>每个文件包含的页数：</label>
+                <input type="number" id="pagesPerSplit" value="1" min="1" class="form-control">
+            </div>
+            <button class="btn btn-success" id="processBtn">拆分PDF</button>
+        </div>
+
+        <div class="progress" id="progress" style="display: none;">
+            <div class="progress-bar"></div>
+            <p>正在处理...</p>
+        </div>
+
+        <div class="result" id="result" style="display: none;">
+            <div class="result-icon">✅</div>
+            <h3>处理完成！</h3>
+            <a id="downloadBtn" class="btn btn-success">下载拆分后的文件</a>
+            <button class="btn btn-secondary" onclick="location.reload()">处理新文件</button>
+        </div>
+
+        <div class="error" id="error" style="display: none;">
+            <div class="error-icon">❌</div>
+            <h3>处理失败</h3>
+            <p id="errorMessage"></p>
+            <button class="btn btn-secondary" onclick="location.reload()">重试</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    initFileUpload('/api/split', ['pdf'], false, {
+        pages_per_split: () => document.getElementById('pagesPerSplit').value
+    });
+</script>
+{% endblock %}

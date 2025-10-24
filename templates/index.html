@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="hero">
+        <h1>在线PDF工具箱</h1>
+        <p>免费、快速、安全的PDF处理工具</p>
+    </div>
+
+    <div class="tools-grid">
+        <div class="tool-card">
+            <div class="tool-icon">📑</div>
+            <h3>合并PDF</h3>
+            <p>将多个PDF文件合并成一个</p>
+            <a href="/merge" class="btn btn-primary">开始使用</a>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-icon">✂️</div>
+            <h3>拆分PDF</h3>
+            <p>将PDF文件拆分成多个文件</p>
+            <a href="/split" class="btn btn-primary">开始使用</a>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-icon">🗜️</div>
+            <h3>压缩PDF</h3>
+            <p>减小PDF文件大小</p>
+            <a href="/compress" class="btn btn-primary">开始使用</a>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-icon">🔄</div>
+            <h3>旋转PDF</h3>
+            <p>旋转PDF页面方向</p>
+            <a href="/rotate" class="btn btn-primary">开始使用</a>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-icon">📄</div>
+            <h3>提取页面</h3>
+            <p>从PDF中提取指定页面</p>
+            <a href="/extract" class="btn btn-primary">开始使用</a>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-icon">🖼️</div>
+            <h3>PDF转图片</h3>
+            <p>将PDF页面转换为图片</p>
+            <a href="/pdf-to-image" class="btn btn-primary">开始使用</a>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-icon">📷</div>
+            <h3>图片转PDF</h3>
+            <p>将多张图片合并为PDF</p>
+            <a href="/image-to-pdf" class="btn btn-primary">开始使用</a>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-icon">💧</div>
+            <h3>添加水印</h3>
+            <p>为PDF添加文字水印</p>
+            <a href="/watermark" class="btn btn-primary">开始使用</a>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-icon">🔒</div>
+            <h3>保护PDF</h3>
+            <p>为PDF添加密码保护</p>
+            <a href="/protect" class="btn btn-primary">开始使用</a>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-icon">🔓</div>
+            <h3>解锁PDF</h3>
+            <p>移除PDF密码保护</p>
+            <a href="/unlock" class="btn btn-primary">开始使用</a>
+        </div>
+    </div>
+
+    <div class="features">
+        <h2>为什么选择我们？</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <h3>🚀 快速处理</h3>
+                <p>高效的PDF处理引擎，快速完成各种操作</p>
+            </div>
+            <div class="feature">
+                <h3>🔐 安全可靠</h3>
+                <p>所有文件在处理后1小时内自动删除，保护您的隐私</p>
+            </div>
+            <div class="feature">
+                <h3>💻 无需安装</h3>
+                <p>完全基于Web，无需下载任何软件</p>
+            </div>
+            <div class="feature">
+                <h3>🆓 完全免费</h3>
+                <p>所有功能完全免费使用，无任何限制</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

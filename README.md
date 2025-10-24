@@ -1,0 +1,215 @@
+# 在线PDF工具箱
+
+一个功能齐全的在线PDF处理工具，类似于pdf24.org，可以在Windows Server上部署，无需Docker。
+
+## 功能特性
+
+- 📑 **合并PDF** - 将多个PDF文件合并成一个
+- ✂️ **拆分PDF** - 将PDF文件拆分成多个文件
+- 🗜️ **压缩PDF** - 减小PDF文件大小
+- 🔄 **旋转PDF** - 旋转PDF页面方向
+- 📄 **提取页面** - 从PDF中提取指定页面
+- 🖼️ **PDF转图片** - 将PDF页面转换为图片
+- 📷 **图片转PDF** - 将多张图片合并为PDF
+- 💧 **添加水印** - 为PDF添加文字水印
+- 🔒 **保护PDF** - 为PDF添加密码保护
+- 🔓 **解锁PDF** - 移除PDF密码保护
+
+## 系统要求
+
+- Windows Server 2012 R2 或更高版本
+- Python 3.8 或更高版本
+- 至少 2GB RAM
+- 至少 1GB 磁盘空间
+
+## 快速开始
+
+### 1. 安装Python
+
+如果系统中还没有安装Python，请从官网下载并安装：
+- 下载地址：https://www.python.org/downloads/
+- 安装时请勾选"Add Python to PATH"选项
+
+### 2. 下载代码
+
+将项目代码下载到服务器，例如：
+```
+C:\pdf-toolbox\
+```
+
+### 3. 运行安装脚本
+
+双击运行 `setup_windows.bat`，脚本会自动：
+- 检查Python环境
+- 创建虚拟环境
+- 安装所有依赖包
+
+### 4. 启动服务器
+
+双击运行 `start_server.bat`，服务器将在端口5000上启动。
+
+### 5. 访问应用
+
+在浏览器中打开：
+```
+http://localhost:5000
+```
+
+## 生产环境部署
+
+### 方式一：使用Waitress（推荐）
+
+1. 运行 `start_server_production.bat`
+2. 服务器将在端口8080上启动
+3. 建议配置防火墙规则限制访问
+
+### 方式二：配置IIS反向代理
+
+1. 安装IIS和URL Rewrite模块
+2. 安装Application Request Routing (ARR)
+3. 配置反向代理到本地Python服务
+
+#### IIS配置步骤：
+
+1. 打开IIS管理器
+2. 选择站点，添加新的应用程序
+3. 配置URL Rewrite规则：
+
+```xml
+<rule name="PDF Toolbox" stopProcessing="true">
+    <match url="(.*)" />
+    <action type="Rewrite" url="http://localhost:8080/{R:1}" />
+</rule>
+```
+
+### 方式三：配置为Windows服务
+
+使用NSSM（Non-Sucking Service Manager）将应用配置为Windows服务：
+
+1. 下载NSSM：https://nssm.cc/download
+2. 解压到任意目录，例如 `C:\nssm\`
+3. 以管理员身份运行CMD，执行：
+
+```cmd
+cd C:\nssm\win64
+nssm install PDFToolbox
+```
+
+4. 在弹出的窗口中配置：
+   - Path: `C:\pdf-toolbox\venv\Scripts\python.exe`
+   - Startup directory: `C:\pdf-toolbox`
+   - Arguments: `-c "from waitress import serve; from app import app; serve(app, host='0.0.0.0', port=8080, threads=4)"`
+
+5. 启动服务：
+```cmd
+nssm start PDFToolbox
+```
+
+## 环境变量配置
+
+可以通过环境变量自定义配置：
+
+- `SECRET_KEY` - Flask密钥，生产环境必须设置为随机字符串
+- `FLASK_ENV` - 环境类型，生产环境设置为 `production`
+
+在Windows中设置环境变量：
+```cmd
+setx SECRET_KEY "your-random-secret-key-here"
+setx FLASK_ENV "production"
+```
+
+## 安全建议
+
+1. **修改SECRET_KEY**：生产环境必须修改为随机字符串
+2. **配置防火墙**：限制只允许必要的端口访问
+3. **使用HTTPS**：建议配置SSL证书，通过IIS或Nginx提供HTTPS
+4. **定期清理**：应用会自动清理1小时前的临时文件
+5. **文件大小限制**：默认最大100MB，可在 `config.py` 中修改
+
+## 目录结构
+
+```
+pdf-toolbox/
+├── app.py                 # Flask主应用
+├── config.py              # 配置文件
+├── requirements.txt       # Python依赖
+├── setup_windows.bat      # Windows安装脚本
+├── start_server.bat       # 开发环境启动脚本
+├── start_server_production.bat  # 生产环境启动脚本
+├── static/               # 静态文件
+│   ├── css/             # 样式文件
+│   ├── js/              # JavaScript文件
+│   ├── uploads/         # 上传文件临时目录
+│   └── temp/            # 处理后文件临时目录
+├── templates/           # HTML模板
+└── utils/              # 工具模块
+    └── pdf_operations.py  # PDF处理函数
+```
+
+## 常见问题
+
+### 1. Python未找到
+
+确保Python已正确安装并添加到PATH环境变量中。
+
+### 2. 依赖安装失败
+
+如果某些包安装失败，可以尝试：
+```cmd
+pip install --upgrade pip
+pip install -r requirements.txt --no-cache-dir
+```
+
+### 3. 端口被占用
+
+修改启动脚本中的端口号，或者停止占用该端口的其他程序。
+
+### 4. 文件处理失败
+
+检查：
+- 文件格式是否正确
+- 文件大小是否超过限制
+- 磁盘空间是否充足
+- 查看日志了解具体错误
+
+### 5. 上传文件过大
+
+修改 `config.py` 中的 `MAX_CONTENT_LENGTH` 设置：
+```python
+MAX_CONTENT_LENGTH = 200 * 1024 * 1024  # 200MB
+```
+
+## 性能优化
+
+1. **增加Worker数量**：在生产环境脚本中增加 `threads` 参数
+2. **配置缓存**：使用Redis或Memcached缓存
+3. **负载均衡**：多台服务器部署，使用负载均衡器分发请求
+4. **CDN加速**：静态资源使用CDN加速
+
+## 更新日志
+
+### v1.0.0 (2024-01-01)
+- 初始版本发布
+- 实现10个核心PDF处理功能
+- 支持Windows Server部署
+- 提供批处理脚本简化部署
+
+## 许可证
+
+MIT License
+
+## 技术栈
+
+- **后端**: Python 3.8+, Flask 3.0
+- **PDF处理**: pypdf, pypdfium2, reportlab
+- **图像处理**: Pillow, img2pdf
+- **服务器**: Waitress (Windows生产环境)
+- **前端**: HTML5, CSS3, JavaScript (原生)
+
+## 贡献
+
+欢迎提交Issue和Pull Request！
+
+## 支持
+
+如有问题或建议，请提交Issue。

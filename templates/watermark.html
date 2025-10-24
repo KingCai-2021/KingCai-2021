@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}添加水印 - 在线PDF工具箱{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="tool-header">
+        <h1>💧 添加水印</h1>
+        <p>为PDF添加文字水印</p>
+        <a href="/" class="btn btn-secondary">← 返回首页</a>
+    </div>
+
+    <div class="tool-container">
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📤</div>
+            <p>拖放PDF文件到这里或点击选择文件</p>
+            <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+            <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">选择PDF文件</button>
+        </div>
+
+        <div class="file-list" id="fileList" style="display: none;">
+            <h3>已选择的文件：</h3>
+            <ul id="files"></ul>
+            <div class="form-group">
+                <label>水印文字：</label>
+                <input type="text" id="watermarkText" placeholder="请输入水印文字" class="form-control" value="CONFIDENTIAL">
+            </div>
+            <div class="form-group">
+                <label>透明度：</label>
+                <input type="range" id="opacity" min="0.1" max="1" step="0.1" value="0.3" class="form-control">
+                <span id="opacityValue">0.3</span>
+            </div>
+            <button class="btn btn-success" id="processBtn">添加水印</button>
+        </div>
+
+        <div class="progress" id="progress" style="display: none;">
+            <div class="progress-bar"></div>
+            <p>正在处理...</p>
+        </div>
+
+        <div class="result" id="result" style="display: none;">
+            <div class="result-icon">✅</div>
+            <h3>处理完成！</h3>
+            <a id="downloadBtn" class="btn btn-success">下载添加水印后的PDF</a>
+            <button class="btn btn-secondary" onclick="location.reload()">处理新文件</button>
+        </div>
+
+        <div class="error" id="error" style="display: none;">
+            <div class="error-icon">❌</div>
+            <h3>处理失败</h3>
+            <p id="errorMessage"></p>
+            <button class="btn btn-secondary" onclick="location.reload()">重试</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('opacity').addEventListener('input', function() {
+        document.getElementById('opacityValue').textContent = this.value;
+    });
+    
+    initFileUpload('/api/watermark', ['pdf'], false, {
+        text: () => document.getElementById('watermarkText').value,
+        opacity: () => document.getElementById('opacity').value
+    });
+</script>
+{% endblock %}

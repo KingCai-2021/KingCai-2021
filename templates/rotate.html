@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}旋转PDF - 在线PDF工具箱{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="tool-header">
+        <h1>🔄 旋转PDF</h1>
+        <p>旋转PDF页面方向</p>
+        <a href="/" class="btn btn-secondary">← 返回首页</a>
+    </div>
+
+    <div class="tool-container">
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📤</div>
+            <p>拖放PDF文件到这里或点击选择文件</p>
+            <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+            <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">选择PDF文件</button>
+        </div>
+
+        <div class="file-list" id="fileList" style="display: none;">
+            <h3>已选择的文件：</h3>
+            <ul id="files"></ul>
+            <div class="form-group">
+                <label>旋转角度：</label>
+                <select id="rotation" class="form-control">
+                    <option value="90">顺时针90度</option>
+                    <option value="180">180度</option>
+                    <option value="270">逆时针90度</option>
+                </select>
+            </div>
+            <button class="btn btn-success" id="processBtn">旋转PDF</button>
+        </div>
+
+        <div class="progress" id="progress" style="display: none;">
+            <div class="progress-bar"></div>
+            <p>正在处理...</p>
+        </div>
+
+        <div class="result" id="result" style="display: none;">
+            <div class="result-icon">✅</div>
+            <h3>处理完成！</h3>
+            <a id="downloadBtn" class="btn btn-success">下载旋转后的PDF</a>
+            <button class="btn btn-secondary" onclick="location.reload()">处理新文件</button>
+        </div>
+
+        <div class="error" id="error" style="display: none;">
+            <div class="error-icon">❌</div>
+            <h3>处理失败</h3>
+            <p id="errorMessage"></p>
+            <button class="btn btn-secondary" onclick="location.reload()">重试</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    initFileUpload('/api/rotate', ['pdf'], false, {
+        rotation: () => document.getElementById('rotation').value
+    });
+</script>
+{% endblock %}

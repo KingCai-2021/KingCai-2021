@@ -57,3 +57,12 @@ logs/
 # Environment variables
 .env
 .env.local
+
+# Streamlit
+.streamlit/
+
+# Test virtual environments
+venv_test/
+
+# Temporary test files (keep sample files)
+# test_addresses.* are kept as sample data

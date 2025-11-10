@@ -9,3 +9,9 @@ waitress==2.1.2
 python-magic-bin==0.4.14
 pystray==0.19.5
 pyinstaller==6.3.0
+
+# Address Parser Dependencies
+streamlit>=1.28.0
+pandas>=2.0.0
+openpyxl>=3.1.0
+cpca>=0.5.0

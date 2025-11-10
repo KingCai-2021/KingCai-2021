@@ -1,4 +1,37 @@
-# 在线PDF工具箱
+# 在线PDF工具箱 & 地址批量解析工具
+
+一个功能齐全的工具集合，包含在线PDF处理工具和中国地址批量解析工具。
+
+## 📍 中国地址批量解析工具 (NEW!)
+
+基于 Streamlit 的高准确度、高效率的中国地址批量解析工具。
+
+### 快速启动
+
+**Windows:**
+```bash
+start_address_parser.bat
+```
+
+**Linux/Mac:**
+```bash
+./start_address_parser.sh
+```
+
+### 主要功能
+
+- 📤 **多种输入方式** - 支持文件上传（CSV/Excel/TXT）或直接粘贴
+- 🎯 **高精度解析** - 准确识别省、市、区/县、详细地址
+- ⚡ **高性能批处理** - 多线程并发，支持数百条地址同时处理
+- 📊 **多格式导出** - CSV、Excel、JSON格式导出
+- 🔄 **失败重试** - 自动识别失败项并支持重新解析
+- 💾 **智能缓存** - 避免重复解析，提升效率
+
+详细文档: [ADDRESS_PARSER_README.md](ADDRESS_PARSER_README.md) | [地址解析使用指南.md](地址解析使用指南.md)
+
+---
+
+## 📑 在线PDF工具箱
 
 一个功能齐全的在线PDF处理工具，类似于pdf24.org，可以在Windows Server上部署，无需Docker。
 
